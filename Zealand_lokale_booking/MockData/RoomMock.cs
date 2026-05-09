@@ -1,14 +1,20 @@
-namespace Zealand_lokale_booking.MockData;
+﻿
+using pushigithub.Models;
 
-public static class MockData
+
+namespace pushigithub.Mock
 {
-    public static List<Room> GetRooms()
+    public static class MockData
     {
-        return new List<Room>
+        public static List<Room> GetRooms()
         {
-            new Room(1, "A101", 30),
-            new Room(2, "B202", 10),
-            new Room(3, "C303", 50)
-        };
+            return new List<Room>
+            {
+                new Room(1, "A101", 30),
+                new Room(2, "B202", 10),
+                new Room(3, "C303", 50)
+            };
+        }
     }
 }
+
