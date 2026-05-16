@@ -42,13 +42,12 @@ namespace Zealand_lokale_booking.Services.UserServ
             return null;
         }
 
-        public List<User> GetUsersByRole(RoleType role)
+        public List<User> GetUsersByRole(string roleName)
         {
             return _users
-                .Where(u => u.Role == role)
+                .Where(u => u.Role != null && u.Role.Name == roleName)
                 .ToList();
         }
-
 
         public void CreateUser(User user)
         {

@@ -2,9 +2,8 @@
 {
     public enum RoleType
     {
-        Student = 0,
-        Teacher = 1,
-        Admin = 2,
-
+        Student = 1,
+        Teacher = 2,
+        Admin = 3
     }
 }

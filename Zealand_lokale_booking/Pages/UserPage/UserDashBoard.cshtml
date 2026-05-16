@@ -1,0 +1,42 @@
+﻿@page
+@model Zealand_lokale_booking.Pages.UserPage.UserDashBoardModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<link rel="stylesheet" href="~/css/lokalBooking.css" />
+
+<div class="dashboardU-container">
+
+    <div class="dashboardU-box">
+
+        <h1>Velkommen</h1>
+        <p>Vælg en funktion</p>
+
+        <div class="dashboardU-buttons">
+
+            <a asp-page="/BookingPage/GetAllBookings" class="dashboardU-btn blue">
+                Bookinger
+            </a>
+
+            <a asp-page="/RoomPage/GetAllRooms" class="dashboardU-btn green">
+                Lokaler
+            </a>
+
+            <a asp-page="/BookingPage/CreateBooking" class="dashboardU-btn orange">
+                Opret booking
+            </a>
+
+  
+
+        </div>
+        <div class="text-center mt-5">
+            <a asp-page="/LogInPage/LogIn" class="btn btn-outline-dark">
+                Tilbage
+            </a>
+        </div>
+
+    </div>
+
+</div>

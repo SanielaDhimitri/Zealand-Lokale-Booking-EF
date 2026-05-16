@@ -1,13 +1,26 @@
-namespace Zealand_lokale_booking.MockData;
+﻿using Zealand_lokale_booking.Models;
 
-public class BookingPartMock
+namespace Zealand_lokale_booking.MockData
 {
-    public static List<BookingPart> GetBookingParts()
+    public class BookingPartMock
     {
-        return new List<BookingPart>
+        public static List<BookingPart> GetBookingParts()
         {
-            new BookingPart(1, "Hel"),
-            new BookingPart(2, "Halv")
+            return new List<BookingPart>
+        {
+            new BookingPart
+            {
+                BookingPartId = 1,
+                PartName = "Hel"
+            },
+
+            new BookingPart
+            {
+                BookingPartId = 2,
+                PartName = "Halv"
+            }
         };
+        }
     }
 }
+        

@@ -33,6 +33,24 @@
                                 Hjem
                             </a>
                         </li>
+@* 
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-page="/BookingPage/GetAllBookings">
+                                Bookinger
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-page="/Roompage/GetAllRooms">
+                                Lokaler
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-page="/BookingPage/CreateBooking">
+                                Opret booking
+                            </a>
+                        </li> *@
 
                     </ul>
 
@@ -62,16 +80,10 @@
                                         Create User
                                     </a>
                                 </li>
-
-                                <li class="nav-item">
-                                    <a class="btn btn-warning" asp-page="/LokalePage/CreateLokale">
-                                        Create Lokale
-                                    </a>
-                                </li>
                             }
                         }
 
-                        <li class="nav-item mb-2">
+                        <li class="nav-item">
                             @if (!User.Identity.IsAuthenticated || isHome)
                             {
                                 <a class="btn login-btn" asp-page="/LogInPage/LogIn">
@@ -87,9 +99,6 @@
                                 </form>
                             }
                         </li>
-
-
-
                     </ul>
                 </div>
             </div>

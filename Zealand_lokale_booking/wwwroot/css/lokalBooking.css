@@ -1,34 +1,25 @@
 ﻿.index-page {
-    /* The image used */
-
     background-image: url('/Photo/Lokal.png');
-    /* Full height */
-    /* Center and scale the image nicely */
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     display: flex;
     flex-direction: column;
 }
+
 html, body {
     height: 100%;
-    margin: 0;
-}
-.table-opacity {
-    background-color: #ffffff;
-    opacity: 0.9;
-}
-
-
-html, body {
     width: 100%;
+    margin: 0;
     overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
 }
 
 body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-color: #f5f1cf;
 }
 
 main {
@@ -36,6 +27,10 @@ main {
     width: 100%;
 }
 
+.table-opacity {
+    background-color: #ffffff;
+    opacity: 0.9;
+}
 
 .btn-Actions {
     width: 35px;
@@ -46,5 +41,75 @@ main {
     justify-content: center;
 }
 
+/* ================= DASHBOARD ================= */
 
+.dashboardU-container {
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
+.dashboardU-box {
+    background: #fffdf6;
+    padding: 60px;
+    border-radius: 25px;
+    text-align: center;
+    width: 80%;
+    max-width: 900px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+    .dashboardU-box h1 {
+        font-size: 55px;
+        margin-bottom: 10px;
+        color: #222;
+    }
+
+    .dashboardU-box p {
+        font-size: 22px;
+        margin-bottom: 40px;
+        color: #555;
+    }
+
+.dashboardU-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.dashboardU-btn {
+    color: white;
+    text-decoration: none;
+    padding: 20px 35px;
+    border-radius: 18px;
+    font-size: 22px;
+    font-weight: bold;
+    transition: 0.3s;
+    min-width: 220px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+    .dashboardU-btn:hover {
+        transform: translateY(-5px);
+        opacity: 0.92;
+        color: white;
+    }
+
+/* ================= COLORS ================= */
+
+.blue {
+    background: linear-gradient(135deg,#2563eb,#1d4ed8);
+}
+
+.green {
+    background: linear-gradient(135deg,#16a34a,#15803d);
+}
+
+.orange {
+    background: linear-gradient(135deg,#f97316,#ea580c);
+}
+.purple {
+    background: linear-gradient(135deg,#7c3aed,#6d28d9);
+}

@@ -1,25 +1,28 @@
-namespace Zealand_lokale_booking.Models;
-
-// BookingPart bruges især til auditorium
-// hvor man kan booke enten hel eller halv del
-public class BookingPart
+﻿namespace Zealand_lokale_booking.Models
 {
-    public int BookingPartId { get; set; }
-    public string PartName { get; set; } // Fx "Hel" eller "Halv"
+    // BookingPart bruges især til auditorium
+    // hvor man kan booke enten hel eller halv del
 
-    // Tom constructor
-    public BookingPart()
-    {
-    }
 
-    // Constructor med værdier
-    public BookingPart(int bookingPartId, string partName)
+    public class BookingPart
     {
-        BookingPartId = bookingPartId;
-    }
+        public int BookingPartId { get; set; }
+        public string PartName { get; set; }
 
-    public override string ToString()
-    {
-        return $"{BookingPartId} - {PartName}";
-    }
+        public BookingPart()
+        {
+        }
+
+        public BookingPart(int bookingPartId, string partName)
+        {
+            BookingPartId = bookingPartId;
+            PartName = partName;
+        }
+
+        public override string ToString()
+        {
+            return PartName;
+        }
+    
+}
 }

@@ -1,10 +1,7 @@
-﻿using pushigithub.Models;
-using pushigithub.Repository;
-using System.Collections.Generic;
+﻿using Zealand_lokale_booking.Models;
+using Zealand_lokale_booking.Repositories;
 
-
-
-namespace pushigithub.Service
+namespace Zealand_lokale_booking.Services
 {
     public class RoomService
     {
@@ -33,4 +30,5 @@ namespace pushigithub.Service
             repository.Add(room);
         }
     }
+
 }

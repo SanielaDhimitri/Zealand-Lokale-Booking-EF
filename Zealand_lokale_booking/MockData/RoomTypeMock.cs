@@ -1,14 +1,32 @@
-namespace Zealand_lokale_booking.MockData;
+﻿using Zealand_lokale_booking.Models;
 
-public class RoomTypeMock
+namespace Zealand_lokale_booking.MockData
 {
-    public static List<RoomType> GetRoomTypes()
+    public class RoomTypeMock
     {
-        return new List<RoomType>
+        public static List<RoomType> GetRoomTypes()
         {
-            new RoomType { RoomTypeId = 1, TypeName = "Klasselokale" },
-            new RoomType { RoomTypeId = 2, TypeName = "Mødelokale" },
-            new RoomType { RoomTypeId = 3, TypeName = "Auditorium" }
+            return new List<RoomType>
+        {
+            new RoomType
+            {
+                RoomTypeId = 1,
+                TypeName = "Klasselokale"
+            },
+
+            new RoomType
+            {
+                RoomTypeId = 2,
+                TypeName = "Mødelokale"
+            },
+
+            new RoomType
+            {
+                RoomTypeId = 3,
+                TypeName = "Auditorium"
+            }
         };
+        }
     }
 }
+

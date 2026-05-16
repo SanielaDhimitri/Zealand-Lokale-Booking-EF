@@ -27,10 +27,10 @@ namespace Zealand_lokale_booking.Services.UserServ
             return _json.GetAll();                                // GetAll(): Method from JsonFileService 
         }
 
-        public List<User> GetUsersByRole(RoleType role)
+        public List<User> GetUsersByRole(string roleName)
         {
             return _json.GetAll()
-                .Where(u => u.Role == role)
+                .Where(u => u.Role != null && u.Role.Name == roleName)
                 .ToList();
         }
 

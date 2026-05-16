@@ -6,7 +6,7 @@ namespace Zealand_lokale_booking.Services.UserServ
     {
         List<User> GetAllUsers();
         User Login(string email, string password);
-        List<User> GetUsersByRole(RoleType role);
+        List<User> GetUsersByRole(string roleName);
 
         void CreateUser(User user);
         void UpdateUser(User user);

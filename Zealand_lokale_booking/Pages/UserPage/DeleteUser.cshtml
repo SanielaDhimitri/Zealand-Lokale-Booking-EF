@@ -21,8 +21,11 @@
                 <li class="list-group-item">
                     <strong>Email:</strong> @Model.User.Email
                 </li>
-                <li class="list-group-item">
+               @*  <li class="list-group-item">
                     <strong>Rolle:</strong> @Model.User.Role
+                </li> *@
+                <li class="list-group-item">
+                    <strong>Rolle:</strong> @Model.User.Role?.Name
                 </li>
             </ul>
 

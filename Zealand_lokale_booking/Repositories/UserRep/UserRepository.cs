@@ -12,8 +12,8 @@ namespace Zealand_lokale_booking.Repositories.UserRep
         {
             _context = context;
         }
-       
-       //DB  
+
+        //DB  
         public async Task SaveAsync()
         {
             await _context.SaveChangesAsync();
@@ -22,7 +22,9 @@ namespace Zealand_lokale_booking.Repositories.UserRep
         //  Get all users
         public async Task<List<User>> GetAllAsync()
         {
-            return await _context.Users.ToListAsync();
+            return await _context.Users
+                .Include(u => u.Role)
+                .ToListAsync();
         }
 
         //  Get user by Id
@@ -36,6 +38,7 @@ namespace Zealand_lokale_booking.Repositories.UserRep
         public async Task<User?> GetByEmailAsync(string email)
         {
             return await _context.Users
+                .Include(u => u.Role)
                 .FirstOrDefaultAsync(u => u.Email.ToLower() == email.ToLower());
         }
 
@@ -63,10 +66,11 @@ namespace Zealand_lokale_booking.Repositories.UserRep
             }
         }
 
-        public async Task<List<User>> GetByRoleAsync(RoleType role)
+        public async Task<List<User>> GetByRoleAsync(string roleName)
         {
             return await _context.Users
-                .Where(u => u.Role == role)
+                .Include(u => u.Role)
+                .Where(u => u.Role != null && u.Role.Name == roleName)
                 .ToListAsync();
         }
     }
@@ -76,3 +80,6 @@ namespace Zealand_lokale_booking.Repositories.UserRep
 
 
 
+
+
+  

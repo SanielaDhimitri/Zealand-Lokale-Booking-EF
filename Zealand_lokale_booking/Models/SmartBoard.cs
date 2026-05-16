@@ -1,27 +1,25 @@
-namespace Zealand_lokale_booking.Models;
-
-// Smartboard beskriver et smartboard i et lokale
-public class Smartboard
+﻿namespace Zealand_lokale_booking.Models
 {
-    public int SmartboardId { get; set; }
-    public string SmartboardName { get; set; }
-    public bool Availability { get; set; }
-
-    // Tom constructor
-    public Smartboard()
+    public class SmartBoard
     {
-    }
+        public int SmartBoardId { get; set; }
+        public string SmartBoardName { get; set; }
+        public bool Availability { get; set; }
 
-    // Constructor med værdier
-    public Smartboard(int smartboardId, string smartboardName, bool availability)
-    {
-        SmartboardId = smartboardId;
-        SmartboardName = smartboardName;
-        Availability = availability;
-    }
+        public SmartBoard()
+        {
+        }
 
-    public override string ToString()
-    {
-        return $"{SmartboardName} - Tilgængelig: {Availability}";
+        public SmartBoard(int smartBoardId, string smartBoardName, bool availability)
+        {
+            SmartBoardId = smartBoardId;
+            SmartBoardName = smartBoardName;
+            Availability = availability;
+        }
+
+        public override string ToString()
+        {
+            return $"{SmartBoardName} - Tilgængelig: {Availability}";
+        }
     }
 }

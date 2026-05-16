@@ -1,13 +1,28 @@
-namespace Zealand_lokale_booking.MockData;
+﻿using Zealand_lokale_booking.Models;
 
-public class BuildingMock
+namespace Zealand_lokale_booking.MockData
 {
-    public static List<Building> GetBuildings()
+    public class BuildingMock
     {
-        return new List<Building>
+        public static List<Building> GetBuildings()
         {
-            new Building { Id = 1, Name = "Bygning A", Address = "Roskilde" },
-            new Building { Id = 2, Name = "Bygning B", Address = "Køge" }
+            return new List<Building>
+        {
+            new Building
+            {
+                BuildingId = 1,
+                BuildingName = "Bygning A",
+                Address = "Roskilde"
+            },
+
+            new Building
+            {
+                BuildingId = 2,
+                BuildingName = "Bygning B",
+                Address = "Køge"
+            }
         };
+        }
     }
 }
+

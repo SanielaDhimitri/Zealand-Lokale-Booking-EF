@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Zealand_lokale_booking.EFDbContext;
+using Zealand_lokale_booking.Repositories;
 using Zealand_lokale_booking.Repositories.UserRep;
 using Zealand_lokale_booking.Services;
 using Zealand_lokale_booking.Services.UserServ;
@@ -16,17 +17,24 @@ builder.Services.AddRazorPages();
 
 /*builder.Services.AddSingleton<IUserService, UserMockService>();   */              //mock
 
-//builder.Services.AddScoped<JsonFileService>();                                      //json
-//builder.Services.AddScoped<IUserService, JsonUserService>();                   //json
+builder.Services.AddScoped<JsonFileService>();                                      //json
+builder.Services.AddScoped<IUserService, JsonUserService>();                   //json
 
 
 //json-db
-//builder.Services.AddScoped<DataSeeder>();
-//builder.Services.AddScoped<JsonFileService>();
-//builder.Services.AddScoped<JsonUserService>();
+builder.Services.AddScoped<DataSeeder>();
+builder.Services.AddScoped<JsonFileService>();
+builder.Services.AddScoped<JsonUserService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IDbUserService, DbUserService>();
 
+// Booking service
+builder.Services.AddSingleton<BookingRepository>();
+builder.Services.AddScoped<BookingService>();
+
+// Room service
+builder.Services.AddSingleton<RoomRepository>();
+builder.Services.AddScoped<RoomService>();
 
 builder.Services.AddDbContext<UserDbContext>(options =>
     options.UseSqlServer(
@@ -44,12 +52,15 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     cookieOptions.LoginPath = "/LogInPage/LogIn";
 
 });
-builder.Services.AddMvc().AddRazorPagesOptions(options => {
-    options.Conventions.AuthorizeFolder("/Users");
+//builder.Services.AddMvc().AddRazorPagesOptions(options => {
+//    options.Conventions.AuthorizeFolder("/UserPage");
 
-}).SetCompatibilityVersion(CompatibilityVersion.Version_3_0);//json
+//}).SetCompatibilityVersion(CompatibilityVersion.Version_3_0);//json
 
-
+builder.Services.AddMvc().AddRazorPagesOptions(options =>
+{
+    options.Conventions.AuthorizeFolder("/UserPage");
+});
 
 var app = builder.Build();
 
@@ -58,6 +69,23 @@ var app = builder.Build();
 //    var service = scope.ServiceProvider.GetRequiredService<IDbUserService>();
 //    await ((DbUserService)service).SeedFromJsonAsync();
 //}
+
+using (var scope = app.Services.CreateScope())
+{
+    var seeder = scope.ServiceProvider.GetRequiredService<DataSeeder>();
+    seeder.Seed();
+
+    var service = scope.ServiceProvider.GetRequiredService<IDbUserService>();
+    await ((DbUserService)service).SeedFromJsonAsync();
+}
+
+
+//using (var scope = app.Services.CreateScope())
+//{
+//    var seeder = scope.ServiceProvider.GetRequiredService<DataSeeder>();
+//    seeder.Seed();
+//}
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

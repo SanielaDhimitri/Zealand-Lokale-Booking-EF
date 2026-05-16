@@ -9,31 +9,31 @@ namespace Zealand_lokale_booking.Services.UserServ
     {
 
         private readonly IUserRepository _repo;
-        //private readonly JsonFileService _json;
+        private readonly JsonFileService _json;
 
-        public DbUserService(IUserRepository repo/*, JsonFileService json*/)
+        public DbUserService(IUserRepository repo, JsonFileService json)
         {
             _repo = repo;
-            //_json = json;
+            _json = json;
         }
 
 
-        //public async Task SeedFromJsonAsync()
-        //{
-        //    var usersInDb = await _repo.GetAllAsync();
+        public async Task SeedFromJsonAsync()
+        {
+            var usersInDb = await _repo.GetAllAsync();
 
-        //    if (!usersInDb.Any())
-        //    {
-        //        var jsonUsers = _json.GetAll();
+            if (!usersInDb.Any())
+            {
+                var jsonUsers = _json.GetAll();
 
-        //        foreach (var u in jsonUsers)
-        //        {
-        //            await _repo.AddAsync(u);
-        //        }
+                foreach (var u in jsonUsers)
+                {
+                    await _repo.AddAsync(u);
+                }
 
-        //        await _repo.SaveAsync();
-        //    }
-        //}
+                await _repo.SaveAsync();
+            }
+        }
 
         //  Get all users
         public async Task<List<User>> GetAllUsersAsync()
@@ -42,9 +42,9 @@ namespace Zealand_lokale_booking.Services.UserServ
         }
 
         //  Get users by role
-        public async Task<List<User>> GetUsersByRoleAsync(RoleType role)
+        public async Task<List<User>> GetUsersByRoleAsync(string roleName)
         {
-            return await _repo.GetByRoleAsync(role);
+            return await _repo.GetByRoleAsync(roleName);
         }
         //  Login
         public async Task<User?> LoginAsync(string email, string password)

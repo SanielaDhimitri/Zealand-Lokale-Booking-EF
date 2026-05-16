@@ -75,8 +75,9 @@ namespace Zealand_lokale_booking.Pages.LogInPage
         public string Password { get; set; }
 
         public string Message { get; set; }
+
         [BindProperty(SupportsGet = true)]
-        public RoleType Role { get; set; }
+        public string Role { get; set; } = "";
 
         public async Task<IActionResult> OnPostAsync()
         {
@@ -95,16 +96,17 @@ namespace Zealand_lokale_booking.Pages.LogInPage
 
                     if (result == PasswordVerificationResult.Success)
                     {
-                        if (user.Role != Role)
+                        if (user.Role?.Name?.ToLower() != Role.ToLower())
                         {
                             Message = "Forkert login type!";
                             return Page();
                         }
 
+
                         var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.Name, user.Email),
-                new Claim(ClaimTypes.Role, user.Role.ToString())
+             new Claim(ClaimTypes.Role, user.Role?.Name ?? "")
             };
 
                         var claimsIdentity = new ClaimsIdentity(
@@ -117,13 +119,13 @@ namespace Zealand_lokale_booking.Pages.LogInPage
                             new ClaimsPrincipal(claimsIdentity)
                         );
 
-                        if (user.Role == RoleType.Admin)
+                        if (user.Role?.Name == "Admin")
                         {
                             return RedirectToPage("/LogInPage/AdminDashBoard");
                         }
                         else
                         {
-                            return RedirectToPage("/UserPage/GetAllUsers");
+                            return RedirectToPage("/UserPage/UserDashBoard");
                         }
                     }
                 }

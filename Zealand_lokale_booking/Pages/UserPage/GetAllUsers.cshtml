@@ -84,12 +84,20 @@
                     <td>@user.Name</td>
                         <td class="d-none d-md-table-cell">@user.Email</td>
                     <td>
-                        <span class="badge
+                  @*       <span class="badge
                                     @(user.Role == RoleType.Admin ? "bg-danger" :
                                                             user.Role == RoleType.Teacher ? "bg-primary" :
                                                             "bg-success")">
                     @user.Role
-                </span>
+                </span> *@
+                                <span class="badge
+            @(user.Role?.Name == "Admin" ? "bg-danger" :
+                                            user.Role?.Name == "Teacher" ? "bg-primary" :
+                                            "bg-success")">
+
+                            @user.Role?.Name
+                        </span>
+
             </td>
 
                     <td>
@@ -124,7 +132,7 @@
     </div>
 
 <div class="mt-3">
-    <a asp-page="/LogInPage/LogIn" class="btn btn-secondary">
+    <a asp-page="/LogInPage/AdminDashBoard" class="btn btn-secondary">
         ← Tilbage
     </a>
     </div>

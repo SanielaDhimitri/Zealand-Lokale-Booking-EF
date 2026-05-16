@@ -36,12 +36,21 @@
                 </div>
 
                 <!-- Rolle -->
-                <div class="mb-3">
+              @*   <div class="mb-3">
                     <label class="form-label">Rolle</label>
                     <select asp-for="User.Role" class="form-select">
                         <option value="Student">Studerende</option>
                         <option value="Teacher">Underviser</option>
                         <option value="Admin">Administrator</option>
+                    </select>
+                </div> *@
+
+                <div class="mb-3">
+                    <label class="form-label">Rolle</label>
+
+                    <select asp-for="User.RoleId" class="form-select">
+                        <option value="1">Studerende</option>
+                        <option value="2">Underviser</option>
                     </select>
                 </div>
 

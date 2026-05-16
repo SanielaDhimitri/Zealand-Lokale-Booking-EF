@@ -123,13 +123,13 @@ namespace Zealand_lokale_booking.Pages.UserPage
         public int? SearchId { get; set; }
 
         [BindProperty(SupportsGet = true)]
-        public RoleType? Role { get; set; }
+        public string? Role { get; set; }
 
         public async Task OnGetAsync()
         {
-            if (Role.HasValue)
+            if (!string.IsNullOrEmpty(Role))
             {
-                Users = await _userService.GetUsersByRoleAsync(Role.Value);
+                Users = await _userService.GetUsersByRoleAsync(Role);
             }
             else
             {

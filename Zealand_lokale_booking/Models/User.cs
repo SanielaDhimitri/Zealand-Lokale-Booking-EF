@@ -48,40 +48,47 @@ namespace Zealand_lokale_booking.Models
 {
     public class User
     {
+            [Key]
+            public int UserId { get; set; }
+
+            [Required]
+            public string Name { get; set; } = "";
+
+            [Required]
+            [EmailAddress]
+            public string Email { get; set; } = "";
+
+            [Required]
+            public string Password { get; set; } = "";
+
+            [Required]
+            public int RoleId { get; set; }
+
+            [ForeignKey("RoleId")]
+            public Role? Role { get; set; }
 
 
-        [Key]
-        public int UserId { get; set; }
+        // Navigation Property
+        public ICollection<Booking> Bookings { get; set; }
+            = new List<Booking>();
 
-        [Required]
-        public string Name { get; set; } = "";
-
-        [Required]
-        [EmailAddress]
-        public string Email { get; set; } = "";
-
-        [Required]
-        public string Password { get; set; } = "";
-
-        [Required]
-        public int RoleId { get; set; }
-
-        [ForeignKey("RoleId")]
-
-        public RoleType Role { get; set; }
+        public User() { }
 
 
-        public User(int userId, string name, string email, string password, RoleType role)
+
+
+
+        public User(int userId, string name, string email, string password, Role role)
         {
             UserId = userId;
             Name = name;
             Email = email;
             Password = password;
+
             Role = role;
+            RoleId = role.RoleId;
         }
 
-        public User()
-        {
-        }
+
     }
 }

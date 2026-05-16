@@ -142,56 +142,6 @@ body {
 
 
 
-.dashboard-title {
-    text-align: center;
-    margin-top: 30px;
-    font-weight: bold;
-}
-
-.dashboard-container {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    margin-top: 50px;
-    flex-wrap: wrap;
-}
-
-.dashboard-card {
-    width: 220px;
-    padding: 25px;
-    border-radius: 15px;
-    text-align: center;
-    color: white;
-    text-decoration: none;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-}
-
-    .dashboard-card .icon {
-        font-size: 40px;
-        margin-bottom: 10px;
-    }
-
-    .dashboard-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-    }
-
-.blue {
-    background: linear-gradient(135deg, #007bff, #0056b3);
-}
-
-.orange {
-    background: linear-gradient(135deg, #fd7e14, #c75b00);
-}
-
-.green {
-    background: linear-gradient(135deg, #28a745, #1e7e34);
-}
-
-
-
 .access-denied {
     text-align: center;
     margin-top: 100px;

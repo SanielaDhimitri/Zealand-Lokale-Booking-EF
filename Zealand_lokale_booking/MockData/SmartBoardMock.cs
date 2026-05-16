@@ -1,13 +1,28 @@
-namespace Zealand_lokale_booking.MockData;
+﻿using Zealand_lokale_booking.Models;
 
-public class SmartboardMock
+namespace Zealand_lokale_booking.MockData
 {
-    public static List<Smartboard> GetSmartboards()
+    public class SmartBoardMock
     {
-        return new List<Smartboard>
+        public static List<SmartBoard> GetSmartBoards()
         {
-            new Smartboard { SmartboardId = 1, SmartboardName = "SB1", Availability = true },
-            new Smartboard { SmartboardId = 2, SmartboardName = "SB2", Availability = false }
+            return new List<SmartBoard>
+        {
+            new SmartBoard
+            {
+                SmartBoardId = 1,
+                SmartBoardName = "SB1",
+                Availability = true
+            },
+
+            new SmartBoard
+            {
+                SmartBoardId = 2,
+                SmartBoardName = "SB2",
+                Availability = false
+            }
         };
+        }
     }
 }
+

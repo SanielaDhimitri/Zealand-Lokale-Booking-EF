@@ -1,6 +1,6 @@
-﻿using pushigithub.Models;
+﻿using Zealand_lokale_booking.Models;
 
-namespace pushigithub.Repository
+namespace Zealand_lokale_booking.Repositories
 {
     public class RoomRepository
     {
@@ -9,8 +9,9 @@ namespace pushigithub.Repository
         public RoomRepository()
         {
             // mockdata
-            rooms.Add(new Room(1, "A101", 30));
-            rooms.Add(new Room(2, "B202", 10));
+            rooms.Add(new Room(1, "A101", 30, 1, 1, 1));
+            rooms.Add(new Room(2, "B202", 10, 2, 1, 2));
+            rooms.Add(new Room(3, "C303", 50, 3, 2, 3));
         }
 
         // Hent alle rooms
@@ -24,7 +25,7 @@ namespace pushigithub.Repository
         {
             foreach (var room in rooms)
             {
-                if (room.Id == id)
+                if (room.RoomId == id)
                 {
                     return room;
                 }
@@ -39,3 +40,4 @@ namespace pushigithub.Repository
         }
     }
 }
+
